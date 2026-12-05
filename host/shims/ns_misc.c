@@ -144,6 +144,8 @@ static void addons_init(const char *exe_dir)
         rt_log("[addon] %s: %d files\n", d.cFileName, n);
     } while (FindNextFileA(h, &d));
     FindClose(h);
+    if (!addon_count)
+        rt_log("[addon] none: each add-on is a folder of its own inside add-on" GT_SEP_S "\n");
 }
 
 /* a file at the top of the bundle (host path) -> the add-on's copy, or NULL */

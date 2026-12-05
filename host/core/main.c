@@ -424,6 +424,26 @@ static void android_patch_from_apk(void)
     if (put || kept)
         rt_log("[main] the menu pages from the APK: %d put in patch/, %d there already\n", put, kept);
 }
+
+/* The add-on folder (ns_misc.c reads add-on/<name>/ as bundle files), made at the first start with a note of what
+   goes in it, so the player finds where to put add-ons (android/addons.py builds them). */
+static void android_addon_folder(void)
+{
+    static const char note[] =
+        "add-on (optional)\n\n"
+        "Extra content: more cars (Dodge, Ferrari, Hyundai), the paid edition's extra licence tests and its\n"
+        "44 kHz audio.  Each add-on is a folder of its own inside this one, for example:\n"
+        "    add-on/hyundai/...\n"
+        "    add-on/premium-audio/...\n\n"
+        "android/addons.py (in the port's source) builds them from game editions you own.  The game reads them at\n"
+        "the next start; to turn one off, move its folder out.\n";
+    char path[MAX_PATH + 48];
+    snprintf(path, sizeof path, "%s/add-on", exe_dir);
+    mkdir(path, 0777);
+    snprintf(path, sizeof path, "%s/add-on/WHAT GOES HERE.txt", exe_dir);
+    if (access(path, F_OK) && !SDL_SaveFile(path, note, sizeof note - 1))
+        rt_log("[main] the add-on folder could not be written: %s\n", SDL_GetError());
+}
 #endif
 
 static int host_main(int argc, char **argv)
@@ -485,6 +505,7 @@ static int host_main(int argc, char **argv)
 #else
     gt_fault_install();
     android_patch_from_apk();
+    android_addon_folder();
     android_big_cores();
     {
         Dl_info di;

@@ -82,7 +82,7 @@ On any PC (Windows, Linux or macOS):
 3. Copy your game into it, so that `GTRacing/GTRacingFreemiumHD.app/GTRacingFreemiumHD` is there (a USB cable
    and the PC's file manager, or any file manager on the phone).
 4. Optional: copy `build/android/patch` to `GTRacing/patch` (the port's Options > Display page, the Touch Screen
-   switch with pads, the Exit and Name tiles), and add-ons to `GTRacing/add-on`, as on the PC.
+   switch with pads, the Exit and Name tiles), and add-ons to `GTRacing/add-on` ([Add-ons](#add-ons)).
 5. Start the game again.
 
 Without All files access the port uses the app's own folder instead,
@@ -90,6 +90,38 @@ Without All files access the port uses the app's own folder instead,
 
 The save is `GTRacing/home`, the settings `GTRacing/gtracing.ini` (the keys of the PC port's README; Android's
 defaults are below), the log `GTRacing/gtracing.log`.
+
+## Add-ons
+
+The add-ons of the PC port work on Android too: each is a folder in `GTRacing/add-on/` (made at the first start),
+and its files are read as if they were in the game's bundle. They are built from other editions of the game that
+you own, and none is part of this repository or of the APK.
+
+| Source (what you own) | Add-ons |
+|---|---|
+| `main.100.com.gameloft.android.ANMP.GloftGTHY.obb` (GT Racing: Hyundai Edition, Android) | `hyundai` |
+| `com.gameloft.android.ANMP.GloftGTFM/` (the data folder of GT Racing Free+ 1.4.3, Android) | `dodge`, `ferrari` |
+| `GTRacingiPad.app/` (the paid iPad edition) | `premium-licences`, `premium-audio` |
+
+**On the phone**, with [Termux](https://termux.dev):
+
+1. Copy the sources you have into `GTRacing/`, next to `GTRacingFreemiumHD.app`.
+2. In Termux:
+
+   ```
+   pkg install python git
+   termux-setup-storage
+   git clone --depth 1 -b <branch> <this repository's address> gtracing
+   python -I gtracing/android/addons.py
+   ```
+
+3. Start the game again. `GTRacing/gtracing.log` has an `[addon]` line for each add-on read.
+
+**On a PC**: put the sources in the repository's folder, run `python -I android/addons.py`, and copy
+`build/android/add-on` to the phone as `GTRacing/add-on`. Other places: `--from`, `--game`, `--out`
+(`python -I android/addons.py --help`).
+
+To turn an add-on off, move its folder out of `GTRacing/add-on`, or set `GT_ADDONS=0` for all of them.
 
 ## Android's defaults
 
